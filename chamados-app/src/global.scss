@@ -1,0 +1,254 @@
+/* ============================================================
+   global.scss — Estilos globais do aplicativo Chamados Técnicos
+   ============================================================ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/display.css";
+
+/* Importa o tema padrão Ionic */
+@import "theme/variables.scss";
+
+/* ── Tipografia ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+/* ── Variáveis de design ────────────────────────────────── */
+:root {
+  --cor-primaria: #4f46e5;
+  --cor-primaria-light: #6366f1;
+  --cor-primaria-dark: #3730a3;
+  --cor-secundaria: #0ea5e9;
+  --cor-fundo: #0f172a;
+  --cor-fundo-card: #1e293b;
+  --cor-texto: #f1f5f9;
+  --cor-texto-muted: #94a3b8;
+  --cor-borda: #334155;
+  --cor-sucesso: #22c55e;
+  --cor-alerta: #f59e0b;
+  --cor-perigo: #ef4444;
+  --cor-urgente: #ec4899;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --sombra: 0 4px 24px rgba(0,0,0,0.35);
+  --sombra-card: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+/* ── Fundo geral da aplicação ───────────────────────────── */
+ion-app,
+ion-router-outlet {
+  background: var(--cor-fundo);
+}
+
+ion-content {
+  --background: var(--cor-fundo);
+  --color: var(--cor-texto);
+}
+
+/* ── Toolbar / Header ───────────────────────────────────── */
+ion-toolbar {
+  --background: linear-gradient(135deg, var(--cor-primaria-dark), var(--cor-primaria));
+  --color: #fff;
+  --border-color: transparent;
+}
+
+ion-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}
+
+ion-back-button {
+  --color: #fff;
+}
+
+/* ── Cards genéricos ────────────────────────────────────── */
+.card {
+  background: var(--cor-fundo-card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  margin: 10px 16px;
+  box-shadow: var(--sombra-card);
+  border: 1px solid var(--cor-borda);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+/* ── Badges de prioridade ───────────────────────────────── */
+.badge-prioridade {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-Baixa   { background: rgba(34,197,94,0.15);  color: #4ade80; }
+.badge-Média   { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.badge-Alta    { background: rgba(239,68,68,0.15);  color: #f87171; }
+.badge-Urgente { background: rgba(236,72,153,0.15); color: #f472b6; }
+
+/* ── Badges de status ───────────────────────────────────── */
+.badge-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-Aberto          { background: rgba(99,102,241,0.15); color: #818cf8; }
+.badge-Em-atendimento  { background: rgba(14,165,233,0.15); color: #38bdf8; }
+.badge-Concluído       { background: rgba(34,197,94,0.15);  color: #4ade80; }
+.badge-Cancelado       { background: rgba(239,68,68,0.15);  color: #f87171; }
+
+/* ── Inputs e selects ───────────────────────────────────── */
+ion-item {
+  --background: var(--cor-fundo-card);
+  --color: var(--cor-texto);
+  --border-color: var(--cor-borda);
+  --highlight-color-focused: var(--cor-primaria-light);
+  --inner-padding-end: 0;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+ion-label {
+  --color: var(--cor-texto-muted) !important;
+  font-size: 0.85rem !important;
+}
+
+ion-input, ion-textarea, ion-select {
+  --color: var(--cor-texto);
+  --placeholder-color: var(--cor-texto-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Botões ─────────────────────────────────────────────── */
+ion-button {
+  --border-radius: var(--radius-btn);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+
+ion-button[color="primary"] {
+  --background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-light));
+  --box-shadow: 0 4px 15px rgba(79,70,229,0.4);
+}
+
+ion-button[color="danger"] {
+  --background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+ion-button[color="success"] {
+  --background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+/* ── Texto auxiliar ─────────────────────────────────────── */
+.text-muted {
+  color: var(--cor-texto-muted);
+  font-size: 0.82rem;
+}
+
+.text-center { text-align: center; }
+
+/* ── Lista vazia ────────────────────────────────────────── */
+.lista-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  color: var(--cor-texto-muted);
+  text-align: center;
+}
+
+.lista-vazia ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+
+.lista-vazia p {
+  font-size: 0.95rem;
+  margin: 4px 0;
+}
+
+/* ── Separador com texto ─────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: var(--cor-texto-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cor-borda);
+}
+
+/* ── Animação de entrada ─────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-slide-up {
+  animation: fadeSlideUp 0.4s ease forwards;
+}
+
+/* ── Stat boxes (resumo) ─────────────────────────────────── */
+.stat-box {
+  background: var(--cor-fundo-card);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-card);
+}
+
+.stat-box .stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-box .stat-label {
+  font-size: 0.78rem;
+  color: var(--cor-texto-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

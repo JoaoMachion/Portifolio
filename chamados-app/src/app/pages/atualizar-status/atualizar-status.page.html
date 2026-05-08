@@ -1,0 +1,77 @@
+<!-- Tela de Atualização de Status -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="atualizacao-container fade-slide-up" *ngIf="chamado">
+
+    <!-- Resumo do Chamado -->
+    <div class="resumo-card">
+      <div class="resumo-header">
+        <span class="id-badge">#{{ chamado.id }}</span>
+        <span class="titulo">{{ chamado.titulo }}</span>
+      </div>
+      <div class="resumo-status">
+        Status Atual:
+        <span class="badge-status badge-{{ chamado.status | statusClass }}">{{ chamado.status }}</span>
+      </div>
+    </div>
+
+    <!-- Formulário de Atualização -->
+    <div class="form-section">
+      <div class="section-title">
+        <ion-icon name="sync-outline"></ion-icon>
+        Novo Status do Atendimento
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Status *</label>
+        <div class="input-box select-box">
+          <ion-select
+            id="select-status-update"
+            [(ngModel)]="novoStatus"
+            interface="action-sheet"
+          >
+            <ion-select-option value="Aberto">Aberto</ion-select-option>
+            <ion-select-option value="Em atendimento">Em atendimento</ion-select-option>
+            <ion-select-option value="Concluído">Concluído</ion-select-option>
+            <ion-select-option value="Cancelado">Cancelado</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Observação / Relato do Atendimento *</label>
+        <div class="input-box textarea-box" [class.error]="erroObservacao">
+          <ion-textarea
+            id="input-observacao"
+            [(ngModel)]="novaObservacao"
+            placeholder="Descreva o que foi feito ou o motivo da alteração..."
+            rows="5"
+            (ionFocus)="erroObservacao = false"
+          ></ion-textarea>
+        </div>
+        <p class="erro-msg" *ngIf="erroObservacao">A observação é obrigatória.</p>
+      </div>
+
+    </div>
+
+    <!-- Botões -->
+    <div class="action-area">
+      <button class="btn-salvar" (click)="salvar()">
+        <ion-icon name="save-outline"></ion-icon>
+        Salvar Alterações
+      </button>
+      <button class="btn-cancelar" (click)="cancelar()">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+</ion-content>

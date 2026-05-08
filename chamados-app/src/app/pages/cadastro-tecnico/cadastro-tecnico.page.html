@@ -1,0 +1,92 @@
+<!-- Tela de Cadastro de Técnico -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="form-container fade-slide-up">
+
+    <div class="form-section">
+      <div class="section-header">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Dados do Técnico</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Nome Completo *</label>
+        <div class="input-box" [class.error]="erros.nome">
+          <ion-input
+            id="input-tecnico-nome"
+            [(ngModel)]="tecnico.nome"
+            placeholder="Ex: Carlos Oliveira"
+            (ionFocus)="erros.nome = false"
+          ></ion-input>
+        </div>
+        <p class="erro-msg" *ngIf="erros.nome">Campo obrigatório.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Especialidade *</label>
+        <div class="input-box select-box" [class.error]="erros.especialidade">
+          <ion-select
+            id="select-especialidade"
+            [(ngModel)]="tecnico.especialidade"
+            placeholder="Selecione"
+            interface="action-sheet"
+            (ionChange)="erros.especialidade = false"
+          >
+            <ion-select-option value="Hardware">Hardware</ion-select-option>
+            <ion-select-option value="Software">Software</ion-select-option>
+            <ion-select-option value="Rede">Rede</ion-select-option>
+            <ion-select-option value="Impressora">Impressora</ion-select-option>
+            <ion-select-option value="Sistema interno">Sistema interno</ion-select-option>
+            <ion-select-option value="Outros">Outros</ion-select-option>
+          </ion-select>
+        </div>
+        <p class="erro-msg" *ngIf="erros.especialidade">Obrigatório.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Contato (Telefone/Email) *</label>
+        <div class="input-box" [class.error]="erros.contato">
+          <ion-input
+            id="input-contato"
+            [(ngModel)]="tecnico.contato"
+            placeholder="Ex: carlos@email.com"
+            (ionFocus)="erros.contato = false"
+          ></ion-input>
+        </div>
+        <p class="erro-msg" *ngIf="erros.contato">Campo obrigatório.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Situação</label>
+        <div class="input-box select-box">
+          <ion-select
+            id="select-situacao"
+            [(ngModel)]="tecnico.situacao"
+            interface="action-sheet"
+          >
+            <ion-select-option value="Ativo">Ativo</ion-select-option>
+            <ion-select-option value="Inativo">Inativo</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botões -->
+    <div class="btn-area">
+      <button class="btn-primary teal" (click)="salvar()">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Cadastrar Técnico
+      </button>
+      <button class="btn-cancel" (click)="cancelar()">Cancelar</button>
+    </div>
+
+  </div>
+</ion-content>

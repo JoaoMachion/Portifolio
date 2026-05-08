@@ -1,0 +1,72 @@
+<!-- Tela de Resumo / Dashboard -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo de Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="resumo-container fade-slide-up">
+
+    <div class="dashboard-header">
+      <ion-icon name="bar-chart-outline"></ion-icon>
+      <h2>Visão Geral</h2>
+      <p>Estatísticas dos chamados cadastrados</p>
+    </div>
+
+    <!-- Status -->
+    <div class="section-divider">Por Status</div>
+    <div class="stats-grid">
+      <div class="stat-card" style="--cor-stat: #818cf8;">
+        <div class="stat-val">{{ statsStatus['Aberto'] || 0 }}</div>
+        <div class="stat-lbl">Abertos</div>
+      </div>
+      <div class="stat-card" style="--cor-stat: #38bdf8;">
+        <div class="stat-val">{{ statsStatus['Em atendimento'] || 0 }}</div>
+        <div class="stat-lbl">Em Atend.</div>
+      </div>
+      <div class="stat-card" style="--cor-stat: #4ade80;">
+        <div class="stat-val">{{ statsStatus['Concluído'] || 0 }}</div>
+        <div class="stat-lbl">Concluídos</div>
+      </div>
+      <div class="stat-card" style="--cor-stat: #f87171;">
+        <div class="stat-val">{{ statsStatus['Cancelado'] || 0 }}</div>
+        <div class="stat-lbl">Cancelados</div>
+      </div>
+    </div>
+
+    <!-- Prioridade -->
+    <div class="section-divider mt-4">Por Prioridade</div>
+    <div class="stats-grid">
+      <div class="stat-card" style="--cor-stat: #4ade80;">
+        <div class="stat-val">{{ statsPrioridade['Baixa'] || 0 }}</div>
+        <div class="stat-lbl">Baixa</div>
+      </div>
+      <div class="stat-card" style="--cor-stat: #fbbf24;">
+        <div class="stat-val">{{ statsPrioridade['Média'] || 0 }}</div>
+        <div class="stat-lbl">Média</div>
+      </div>
+      <div class="stat-card" style="--cor-stat: #f87171;">
+        <div class="stat-val">{{ statsPrioridade['Alta'] || 0 }}</div>
+        <div class="stat-lbl">Alta</div>
+      </div>
+      <div class="stat-card" style="--cor-stat: #f472b6;">
+        <div class="stat-val">{{ statsPrioridade['Urgente'] || 0 }}</div>
+        <div class="stat-lbl">Urgente</div>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="total-card">
+      <div class="total-info">
+        <span class="total-lbl">Total Geral de Chamados</span>
+        <span class="total-val">{{ totalChamados }}</span>
+      </div>
+      <ion-icon name="albums-outline"></ion-icon>
+    </div>
+
+  </div>
+</ion-content>

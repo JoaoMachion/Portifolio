@@ -1,0 +1,143 @@
+/* ── Menu Page Styles ────────────────────────────────────── */
+
+.menu-container {
+  padding: 16px 12px 32px;
+}
+
+/* ── Banner de boas-vindas ────────────────────────────────── */
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(79,70,229,0.25), rgba(99,102,241,0.1));
+  border: 1px solid rgba(99,102,241,0.3);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.welcome-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+}
+
+.welcome-icon ion-icon {
+  font-size: 26px;
+  color: #fff;
+}
+
+.welcome-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 2px;
+}
+
+.welcome-sub {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ── Grade de botões ──────────────────────────────────────── */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+/* ── Botão de menu ────────────────────────────────────────── */
+.menu-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 20px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.menu-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.menu-btn-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.menu-btn:active .menu-btn-icon {
+  transform: scale(0.92);
+}
+
+.menu-btn-icon ion-icon {
+  font-size: 28px;
+  color: #fff;
+}
+
+.menu-btn-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── Cores dos ícones ─────────────────────────────────────── */
+.indigo { background: linear-gradient(135deg, #4f46e5, #818cf8); box-shadow: 0 4px 14px rgba(79,70,229,0.4); }
+.blue   { background: linear-gradient(135deg, #1d4ed8, #3b82f6); box-shadow: 0 4px 14px rgba(59,130,246,0.4); }
+.teal   { background: linear-gradient(135deg, #0d9488, #2dd4bf); box-shadow: 0 4px 14px rgba(13,148,136,0.4); }
+.cyan   { background: linear-gradient(135deg, #0284c7, #38bdf8); box-shadow: 0 4px 14px rgba(14,165,233,0.4); }
+.amber  { background: linear-gradient(135deg, #d97706, #fbbf24); box-shadow: 0 4px 14px rgba(245,158,11,0.4); }
+.purple { background: linear-gradient(135deg, #7c3aed, #a78bfa); box-shadow: 0 4px 14px rgba(124,58,237,0.4); }
+
+/* ── Botão sair ───────────────────────────────────────────── */
+.sair-area {
+  padding: 16px 4px 0;
+}
+
+.btn-sair {
+  width: 100%;
+  background: transparent;
+  border: 1.5px solid rgba(239,68,68,0.4);
+  border-radius: 12px;
+  padding: 14px 24px;
+  color: #f87171;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-sair:active {
+  background: rgba(239,68,68,0.1);
+  transform: scale(0.98);
+}
+
+.btn-sair ion-icon {
+  font-size: 20px;
+}

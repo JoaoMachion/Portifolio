@@ -1,0 +1,68 @@
+<!-- Tela Sobre -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre o Aplicativo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="sobre-container fade-slide-up">
+
+    <div class="app-icon">
+      <ion-icon name="construct-outline"></ion-icon>
+    </div>
+
+    <h1 class="app-name">Chamados Técnicos</h1>
+    <p class="app-version">Versão 1.0.0</p>
+
+    <div class="info-card mt-4">
+      <div class="info-row">
+        <ion-icon name="school-outline"></ion-icon>
+        <div>
+          <span class="info-label">Disciplina</span>
+          <span class="info-value">Desenvolvimento Mobile</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <div>
+          <span class="info-label">Aluno / Desenvolvedor</span>
+          <span class="info-value">Seu Nome Aqui</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <div>
+          <span class="info-label">Ano / Semestre</span>
+          <span class="info-value">2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3 class="card-title">Objetivo do Projeto</h3>
+      <p class="card-text">
+        Este aplicativo foi desenvolvido como projeto acadêmico para praticar os fundamentos do framework Ionic com Angular. O sistema gerencia chamados técnicos e técnicos responsáveis utilizando arrays em memória (sem persistência em banco de dados).
+      </p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-item">
+        <ion-icon name="logo-ionic" style="color: #3880ff;"></ion-icon>
+        <span>Ionic</span>
+      </div>
+      <div class="tech-item">
+        <ion-icon name="logo-angular" style="color: #dd0031;"></ion-icon>
+        <span>Angular</span>
+      </div>
+      <div class="tech-item">
+        <ion-icon name="logo-css3" style="color: #264de4;"></ion-icon>
+        <span>CSS / SCSS</span>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

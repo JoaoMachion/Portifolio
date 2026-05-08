@@ -1,0 +1,88 @@
+<!-- Tela de Lista de Chamados -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button id="btn-novo-chamado" routerLink="/cadastro-chamado">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+
+  <!-- Barra de filtro de status -->
+  <div class="filtro-bar">
+    <button
+      class="filtro-chip"
+      [class.ativo]="filtroStatus === ''"
+      (click)="filtroStatus = ''"
+    >Todos</button>
+    <button
+      class="filtro-chip"
+      [class.ativo]="filtroStatus === 'Aberto'"
+      (click)="filtroStatus = 'Aberto'"
+    >Aberto</button>
+    <button
+      class="filtro-chip"
+      [class.ativo]="filtroStatus === 'Em atendimento'"
+      (click)="filtroStatus = 'Em atendimento'"
+    >Em atend.</button>
+    <button
+      class="filtro-chip"
+      [class.ativo]="filtroStatus === 'Concluído'"
+      (click)="filtroStatus = 'Concluído'"
+    >Concluído</button>
+    <button
+      class="filtro-chip"
+      [class.ativo]="filtroStatus === 'Cancelado'"
+      (click)="filtroStatus = 'Cancelado'"
+    >Cancelado</button>
+  </div>
+
+  <!-- Lista vazia -->
+  <div class="lista-vazia" *ngIf="chamadosFiltrados().length === 0">
+    <ion-icon name="folder-open-outline"></ion-icon>
+    <p>Nenhum chamado encontrado</p>
+    <p class="text-muted">Toque em + para cadastrar um chamado</p>
+  </div>
+
+  <!-- Cards de chamados -->
+  <div class="lista-container fade-slide-up">
+    <div
+      class="chamado-card"
+      *ngFor="let c of chamadosFiltrados()"
+      (click)="verDetalhes(c.id)"
+      [id]="'chamado-' + c.id"
+    >
+      <div class="card-top">
+        <div class="card-id">#{{ c.id }}</div>
+        <span class="badge-prioridade badge-{{ c.prioridade }}">{{ c.prioridade }}</span>
+      </div>
+
+      <h3 class="card-titulo">{{ c.titulo }}</h3>
+      <p class="card-info">
+        <ion-icon name="person-outline"></ion-icon>
+        {{ c.solicitante }}
+        <span *ngIf="c.setor"> — {{ c.setor }}</span>
+      </p>
+      <p class="card-info">
+        <ion-icon name="hammer-outline"></ion-icon>
+        {{ c.tecnico || 'Sem técnico' }}
+      </p>
+
+      <div class="card-bottom">
+        <span class="badge-status badge-{{ c.status | statusClass }}">{{ c.status }}</span>
+        <span class="card-data">
+          <ion-icon name="calendar-outline"></ion-icon>
+          {{ c.dataAbertura }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

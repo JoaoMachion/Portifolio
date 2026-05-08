@@ -1,0 +1,99 @@
+<!-- Tela de Detalhes do Chamado -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+    <ion-buttons slot="end">
+      <!-- Botão para excluir -->
+      <ion-button color="danger" (click)="excluir()">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="detalhes-container fade-slide-up" *ngIf="chamado">
+
+    <!-- Cabeçalho do Card Principal -->
+    <div class="main-card">
+      <div class="card-header">
+        <div class="id-badge">#{{ chamado.id }}</div>
+        <div class="status-badge badge-{{ chamado.status | statusClass }}">
+          {{ chamado.status }}
+        </div>
+      </div>
+
+      <h2 class="chamado-titulo">{{ chamado.titulo }}</h2>
+      <p class="chamado-desc">{{ chamado.descricao }}</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <div>
+            <span class="info-label">Prioridade</span>
+            <span class="info-valor prioridade-{{ chamado.prioridade }}">{{ chamado.prioridade }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <div>
+            <span class="info-label">Abertura</span>
+            <span class="info-valor">{{ chamado.dataAbertura }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informações de Envolvidos -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="people-outline"></ion-icon>
+        Envolvidos
+      </div>
+
+      <div class="detail-row">
+        <span class="row-label">Solicitante:</span>
+        <span class="row-value">{{ chamado.solicitante }}</span>
+      </div>
+      <div class="detail-row" *ngIf="chamado.setor">
+        <span class="row-label">Setor:</span>
+        <span class="row-value">{{ chamado.setor }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="row-label">Técnico:</span>
+        <span class="row-value">{{ chamado.tecnico || 'Não atribuído' }}</span>
+      </div>
+    </div>
+
+    <!-- Observações do Atendimento -->
+    <div class="section-card" *ngIf="chamado.observacao">
+      <div class="section-title">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        Observação do Atendimento
+      </div>
+      <div class="obs-box">
+        {{ chamado.observacao }}
+      </div>
+    </div>
+
+    <!-- Botão de Ação -->
+    <div class="action-area">
+      <button class="btn-atualizar" (click)="irParaAtualizacao()">
+        <ion-icon name="create-outline"></ion-icon>
+        Atualizar Status
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Caso o chamado não seja encontrado -->
+  <div class="lista-vazia" *ngIf="!chamado">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <p>Chamado não encontrado</p>
+    <ion-button fill="clear" routerLink="/lista-chamados">Voltar para a lista</ion-button>
+  </div>
+</ion-content>

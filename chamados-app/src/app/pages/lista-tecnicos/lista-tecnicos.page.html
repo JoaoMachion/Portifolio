@@ -1,0 +1,57 @@
+<!-- Tela de Lista de Técnicos -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Técnicos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/cadastro-tecnico">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  
+  <div class="lista-vazia" *ngIf="tecnicos.length === 0">
+    <ion-icon name="people-outline"></ion-icon>
+    <p>Nenhum técnico cadastrado</p>
+    <p class="text-muted">Adicione técnicos para atribuir chamados</p>
+  </div>
+
+  <div class="lista-container fade-slide-up">
+    <div class="tecnico-card" *ngFor="let t of tecnicos">
+      
+      <div class="card-header">
+        <div class="tecnico-info">
+          <div class="avatar">
+            {{ t.nome.charAt(0) | uppercase }}
+          </div>
+          <div>
+            <h3 class="tecnico-nome">{{ t.nome }}</h3>
+            <span class="tecnico-esp">{{ t.especialidade }}</span>
+          </div>
+        </div>
+        <div class="badge-situacao" [class.inativo]="t.situacao === 'Inativo'">
+          {{ t.situacao }}
+        </div>
+      </div>
+
+      <div class="card-contato">
+        <ion-icon name="mail-outline"></ion-icon>
+        {{ t.contato }}
+      </div>
+
+      <div class="card-acoes">
+        <button class="btn-acao btn-excluir" (click)="excluir(t.id, t.nome)">
+          <ion-icon name="trash-outline"></ion-icon>
+          Remover
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,70 @@
+<!-- Tela de Login -->
+<ion-content class="login-content" fullscreen>
+  <div class="login-container fade-slide-up">
+
+    <!-- Logo / Ícone do App -->
+    <div class="logo-area">
+      <div class="logo-icon">
+        <ion-icon name="construct-outline"></ion-icon>
+      </div>
+      <h1 class="app-title">Chamados Técnicos</h1>
+      <p class="app-subtitle">Sistema de Controle de Suporte</p>
+    </div>
+
+    <!-- Formulário de Login -->
+    <div class="form-card">
+      <div class="form-group">
+        <label class="form-label">
+          <ion-icon name="person-outline"></ion-icon>
+          Usuário
+        </label>
+        <div class="input-wrapper" [class.input-error]="erroUsuario">
+          <input
+            id="input-usuario"
+            type="text"
+            [(ngModel)]="usuario"
+            placeholder="Digite seu usuário"
+            class="custom-input"
+            (focus)="erroUsuario = false"
+          />
+        </div>
+        <p class="error-msg" *ngIf="erroUsuario">Usuário é obrigatório.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          Senha
+        </label>
+        <div class="input-wrapper" [class.input-error]="erroSenha">
+          <input
+            id="input-senha"
+            type="password"
+            [(ngModel)]="senha"
+            placeholder="Digite sua senha"
+            class="custom-input"
+            (focus)="erroSenha = false"
+          />
+        </div>
+        <p class="error-msg" *ngIf="erroSenha">Senha é obrigatória.</p>
+      </div>
+
+      <!-- Mensagem de erro geral -->
+      <div class="alert-erro" *ngIf="erroGeral">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span>{{ erroGeral }}</span>
+      </div>
+
+      <button id="btn-entrar" class="btn-login" (click)="entrar()">
+        <span>Entrar</span>
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Rodapé -->
+    <p class="footer-text">
+      <ion-icon name="school-outline"></ion-icon>
+      Projeto Acadêmico — Ionic / Angular
+    </p>
+  </div>
+</ion-content>

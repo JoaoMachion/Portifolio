@@ -1,0 +1,7 @@
+{
+  "name": "chamados-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

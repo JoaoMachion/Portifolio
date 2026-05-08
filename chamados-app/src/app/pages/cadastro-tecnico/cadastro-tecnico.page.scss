@@ -1,0 +1,119 @@
+/* ── Cadastro Técnico Styles ─────────────────────────────── */
+
+.form-container {
+  padding: 16px;
+  padding-bottom: 40px;
+}
+
+.form-section {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+.section-header ion-icon {
+  font-size: 15px;
+  color: #0d9488;
+}
+
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.input-box {
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.input-box:focus-within {
+  border-color: #0d9488;
+}
+
+.input-box.error {
+  border-color: #ef4444;
+}
+
+.input-box.select-box {
+  padding: 4px 0;
+}
+
+ion-input, ion-select {
+  --color: #f1f5f9;
+  --placeholder-color: #475569;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 0.9rem;
+}
+
+.erro-msg {
+  color: #f87171;
+  font-size: 0.75rem;
+  margin: 4px 0 0;
+}
+
+.btn-area {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-primary.teal {
+  width: 100%;
+  background: linear-gradient(135deg, #0d9488, #2dd4bf);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(13,148,136,0.3);
+  transition: transform 0.15s ease;
+}
+
+.btn-primary.teal:active {
+  transform: scale(0.97);
+}
+
+.btn-cancel {
+  width: 100%;
+  background: transparent;
+  border: 1.5px solid #334155;
+  border-radius: 12px;
+  padding: 13px 24px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+}

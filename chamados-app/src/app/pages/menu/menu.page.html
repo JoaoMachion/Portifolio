@@ -1,0 +1,85 @@
+<!-- Tela do Menu Principal -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Menu Principal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="menu-container fade-slide-up">
+
+    <!-- Cabeçalho de boas-vindas -->
+    <div class="welcome-banner">
+      <div class="welcome-icon">
+        <ion-icon name="construct-outline"></ion-icon>
+      </div>
+      <div>
+        <h2 class="welcome-title">Bem-vindo ao Sistema</h2>
+        <p class="welcome-sub">Controle de Chamados Técnicos</p>
+      </div>
+    </div>
+
+    <!-- Seção: Chamados -->
+    <div class="divider">Chamados</div>
+    <div class="menu-grid">
+      <button id="btn-cadastrar-chamado" class="menu-btn" (click)="navegar('/cadastro-chamado')">
+        <div class="menu-btn-icon indigo">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </div>
+        <span class="menu-btn-label">Cadastrar Chamado</span>
+      </button>
+
+      <button id="btn-listar-chamados" class="menu-btn" (click)="navegar('/lista-chamados')">
+        <div class="menu-btn-icon blue">
+          <ion-icon name="list-outline"></ion-icon>
+        </div>
+        <span class="menu-btn-label">Lista de Chamados</span>
+      </button>
+    </div>
+
+    <!-- Seção: Técnicos -->
+    <div class="divider">Técnicos</div>
+    <div class="menu-grid">
+      <button id="btn-cadastrar-tecnico" class="menu-btn" (click)="navegar('/cadastro-tecnico')">
+        <div class="menu-btn-icon teal">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+        <span class="menu-btn-label">Cadastrar Técnico</span>
+      </button>
+
+      <button id="btn-listar-tecnicos" class="menu-btn" (click)="navegar('/lista-tecnicos')">
+        <div class="menu-btn-icon cyan">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <span class="menu-btn-label">Lista de Técnicos</span>
+      </button>
+    </div>
+
+    <!-- Seção: Informações -->
+    <div class="divider">Informações</div>
+    <div class="menu-grid">
+      <button id="btn-resumo" class="menu-btn" (click)="navegar('/resumo')">
+        <div class="menu-btn-icon amber">
+          <ion-icon name="bar-chart-outline"></ion-icon>
+        </div>
+        <span class="menu-btn-label">Resumo</span>
+      </button>
+
+      <button id="btn-sobre" class="menu-btn" (click)="navegar('/sobre')">
+        <div class="menu-btn-icon purple">
+          <ion-icon name="information-circle-outline"></ion-icon>
+        </div>
+        <span class="menu-btn-label">Sobre o App</span>
+      </button>
+    </div>
+
+    <!-- Botão Sair -->
+    <div class="sair-area">
+      <button id="btn-sair" class="btn-sair" (click)="sair()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        Sair do Sistema
+      </button>
+    </div>
+
+  </div>
+</ion-content>
