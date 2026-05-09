@@ -61,7 +61,7 @@ export class ChamadosService {
   private proximoIdChamado = 3;
   private proximoIdTecnico = 3;
 
-  constructor() {}
+  constructor() { }
 
   // ══════════════════════════════════════════════════════════════════════════
   // MÉTODOS DE CHAMADOS
